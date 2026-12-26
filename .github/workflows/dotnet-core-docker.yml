@@ -10,10 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           path: main
       - name: 'Preparing Frontend checkout'
         uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           repository: microting/eform-angular-frontend
           ref: stable
@@ -37,10 +39,12 @@ jobs:
         test: [a,b,c,d,e,f,g,h,i,j]
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         repository: microting/eform-angular-frontend
         ref: stable
@@ -111,10 +115,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         repository: microting/eform-angular-frontend
         ref: stable
@@ -145,17 +151,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           path: main
       - name: 'Preparing trash inspection checkout'
         uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
-          fetch-depth: 0
           repository: microting/eform-angular-trash-inspection-plugin
           ref: stable
           path: eform-angular-trash-inspection-plugin
       - name: 'Preparing Frontend checkout'
         uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           repository: microting/eform-angular-frontend
           ref: stable
@@ -188,12 +196,13 @@ jobs:
         test: [a,b,c,d]
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: 'Preparing trash inspection checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-angular-trash-inspection-plugin
         ref: stable
         path: eform-angular-trash-inspection-plugin
@@ -222,6 +231,7 @@ jobs:
         node-version: 22
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         repository: microting/eform-angular-frontend
         ref: stable
@@ -288,12 +298,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: 'Preparing trash inspection checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-angular-trash-inspection-plugin
         ref: stable
         path: eform-angular-trash-inspection-plugin
@@ -318,8 +329,8 @@ jobs:
     steps:
     - name: 'Preparing debian-service checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-debian-service
         ref: stable
         path: eform-debian-service
@@ -337,18 +348,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
+        # Full history: `git describe` on this branch checkout stamps the release image version.
         fetch-depth: 0
         repository: microting/eform-debian-service
         ref: stable
         path: eform-debian-service
     - name: 'Preparing trash inspection checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
+        # Full history: `git describe` on this branch checkout stamps the release image version.
         fetch-depth: 0
         repository: microting/eform-service-trash-inspection-plugin
         ref: stable
@@ -381,6 +397,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - uses: actions/download-artifact@v4
@@ -431,6 +448,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: Create docker network 🖧
@@ -445,8 +463,8 @@ jobs:
         docker run -d --hostname my-rabbit --name some-rabbit --network data -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_PASS=password rabbitmq:latest
     - name: 'Preparing trash inspection checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-service-trash-inspection-plugin
         ref: stable
         path: eform-service-trash-inspection-plugin
@@ -465,6 +483,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - uses: actions/download-artifact@v4
@@ -494,6 +513,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - uses: actions/download-artifact@v4
