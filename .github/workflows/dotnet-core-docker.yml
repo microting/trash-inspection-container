@@ -27,6 +27,7 @@ jobs:
         with:
           name: container
           path: container.tar
+          retention-days: 2
   frontend-playwright-test:
     needs: frontend-build
     runs-on: ubuntu-24.04 # Playwright cannot install chromium on ubuntu-latest (26.04) yet, see microting/eform-angular-frontend#8222
@@ -177,6 +178,7 @@ jobs:
         with:
           name: trash-inspection-container
           path: trash-inspection-container.tar
+          retention-days: 2
   trash-inspection-playwright-test:
     needs: trash-inspection-build
     runs-on: ubuntu-22.04
@@ -373,6 +375,7 @@ jobs:
       with:
         name: trash-inspection-service-container
         path: trash-inspection-service-container.tar
+        retention-days: 2
   trash-inspection-service-test:
     needs: [trash-inspection-service-build]
     runs-on: ubuntu-latest
